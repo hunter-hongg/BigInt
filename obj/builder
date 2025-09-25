@@ -1,0 +1,1 @@
+g++ test.o BigInt.o -o tmp
