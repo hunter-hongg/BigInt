@@ -1,10 +1,9 @@
 #include <BigInt.hpp>
 
 int main() {
-    BigInt bi(99999);
+    BigInt bi(99991);
     std::cout << "hi" << " " ;
     std::cout << bi.toString() << std::endl;
-    bi.Add(111111);
+    bi.Sub(11119);
     std::cout << bi.toString() << std::endl;
-    std::cout << bi.Comp(BigInt(9999)) << " " << bi.Comp(BigInt(99999)) << " " << bi.Comp(BigInt(999999)) << std::endl;
 }

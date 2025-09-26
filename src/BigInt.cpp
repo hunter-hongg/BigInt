@@ -65,11 +65,29 @@ void BigInt::Add(BigInt n) {
     }
     number = res;
 }
-void BigInt::Sub(BigInt) {
+void BigInt::Sub(BigInt to) {
+    if ( Comp(to) < 0 ) {
+        return ;
+    }
+    auto number_o = to.graw();
+    std::vector<int> res;
+    for ( int i = 0 ; i < number_o.size() ; ++i ) {
+        res.push_back(number[i] - number_o[i]);
+    }
+    for ( int i = number_o.size() ; i < number.size() ; ++i ) {
+        res.push_back(number[i]);
+    }
+    for ( int i = 0 ; i < res.size() ; ++i ) {
+        if ( res[i] < 0 ) {
+            res[i] += 10;
+            if ( i + 1 >= res.size() ) { return ; }
+            res[i+1] -= 1;
+        }
+    }
+    number = res ; 
 }
 int BigInt::Comp(BigInt t) {
     auto number_o = t.graw();
-    std::cout << " " << number_o.size() << " " << number.size() << " ";
     if ( number_o.size() > number.size() ) return -1;
     if ( number_o.size() < number.size() ) return 1;
     for ( int i = number.size() - 1 ; i >= 0 ; --i ) {
